@@ -1,0 +1,35 @@
+{
+  "subject_id": "PT-001",
+  "tabular": {
+    "n_records": 303,
+    "features": 13,
+    "disease_prevalence": 0.46
+  },
+  "signal": {
+    "source": "synthetic",
+    "fs": 360,
+    "duration_s": 5.0,
+    "n_annotations": 7,
+    "mean_hr_bpm": 75.0
+  },
+  "text": {
+    "source": "cardiology_note_001.txt",
+    "n_tokens": 110,
+    "top_terms": [
+      "chest",
+      "pain",
+      "hypertension",
+      "diabetes",
+      "pressure"
+    ]
+  },
+  "image": {
+    "source": "sample_xray.png",
+    "size": [
+      128,
+      128
+    ],
+    "pixel_mean": 130.2
+  },
+  "generated_at": "2026-08-20T00:00:00"
+}

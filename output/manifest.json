@@ -1,0 +1,27 @@
+{
+  "experiment": "AI_in_Healthcare_Lab1",
+  "timestamp": "2026-08-20T00:00:00",
+  "output_dir": "output/",
+  "records": [
+    {
+      "name": "cleveland",
+      "modality": "tabular",
+      "source": "UCI"
+    },
+    {
+      "name": "cardiology_note_001",
+      "modality": "text",
+      "source": "synthetic"
+    },
+    {
+      "name": "ecg_100",
+      "modality": "signal",
+      "source": "synthetic (offline fallback)"
+    },
+    {
+      "name": "sample_xray",
+      "modality": "image",
+      "source": "synthetic"
+    }
+  ]
+}
