@@ -3,6 +3,7 @@
 **Course:** B.Tech — AI in Healthcare (Specialization Elective)
 **Course Code:** CSET343
 **Year / Semester:** 4th Year / Semester VII
+**Faculty:** Dr. Amritesh Kumar
 **Student:** Bhavuk Agrawal
 **University ID:** E23CSEU1938
 **University:** Bennett University
@@ -12,9 +13,10 @@
 ## About
 
 This repository contains all laboratory assignments for the **AI in
-Healthcare** course (CSET343). Each lab is self-contained, reproducible,
-and follows a consistent folder structure so it can be added to or reviewed
-independently as the semester progresses.
+Healthcare** course (CSET343) under the guidance of **Dr. Amritesh Kumar**.
+Each lab is self-contained, reproducible, and follows a consistent folder
+structure so it can be added to or reviewed independently as the semester
+progresses.
 
 ---
 
@@ -22,7 +24,7 @@ independently as the semester progresses.
 
 ```
 ai-healthcare-cset-343/
-├── README.md          ← this file (course + author info + lab index)
+├── README.md          ← this file (course + faculty + author info + lab index)
 ├── LICENSE            ← MIT License
 ├── .gitignore         ← excludes .venv, caches, OS junk
 └── lab_<n>/           ← one folder per lab assignment
@@ -40,8 +42,8 @@ notebook, and update the lab index below.
 
 | Lab | Title | Status |
 |----:|-------|:------:|
-| 1   | Multimodal Data Ingestion in Healthcare | ✅ Submitted |
-| 2   | _upcoming_ | ⏳ |
+| 1   | Multimodal Data Ingestion in Healthcare | Submitted |
+| 2   | _upcoming_ | Pending |
 
 ---
 
@@ -76,7 +78,8 @@ Then update the **Lab Index** in this file.
 B.Tech Computer Science & Engineering
 Bennett University · E23CSEU1938
 Course: AI in Healthcare (CSET343) · Semester VII
+Faculty: Dr. Amritesh Kumar
 
 ---
 
-© 2026 Bhavuk Agrawal · Bennett University · CSET343
+(c) 2026 Bhavuk Agrawal · Bennett University · CSET343

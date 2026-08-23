@@ -1,6 +1,7 @@
 # Lab 1 — Multimodal Data Ingestion in Healthcare
 
 **Course:** B.Tech — AI in Healthcare (CSET343)
+**Faculty:** Dr. Amritesh Kumar
 **Student:** Bhavuk Agrawal · E23CSEU1938
 **University:** Bennett University
 **Year / Semester:** 4th Year / Semester VII
