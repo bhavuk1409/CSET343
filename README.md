@@ -47,31 +47,6 @@ notebook, and update the lab index below.
 
 ---
 
-## How to Run
-
-1. `cd lab_<n>`
-2. `source .venv/bin/activate` (or skip if running in Google Colab)
-3. `jupyter notebook` → open the `.ipynb` → **Kernel → Restart & Run All**
-
-In Google Colab: **File → Upload Notebook** → **Runtime → Run all**.
-
----
-
-## Adding a New Lab
-
-```bash
-mkdir -p lab_2
-cd lab_2
-python3 -m venv .venv
-source .venv/bin/activate
-pip install jupyter pandas numpy scikit-learn matplotlib
-# copy your notebook here
-```
-
-Then update the **Lab Index** in this file.
-
----
-
 ## Author
 
 **Bhavuk Agrawal**
