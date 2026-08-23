@@ -1,8 +1,0 @@
-{
-  "median_rr_ms": 800,
-  "mean_hr_bpm": 75,
-  "sdnn_ms": 25,
-  "rmssd_ms": 30,
-  "n_beats": 7,
-  "note": "Run notebook in Colab for real values"
-}

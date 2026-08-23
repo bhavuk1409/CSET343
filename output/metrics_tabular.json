@@ -1,6 +1,0 @@
-{
-  "model": "LogisticRegression",
-  "accuracy": 0.83,
-  "roc_auc": 0.89,
-  "note": "Run notebook in Colab for real values"
-}

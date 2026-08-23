@@ -1,0 +1,18 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ---- Per-lab virtual environments ----
+lab_*/.venv/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+profile_default/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
