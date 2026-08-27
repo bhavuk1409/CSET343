@@ -13,6 +13,9 @@ lab_*/.venv/
 .ipynb_checkpoints/
 profile_default/
 
+# ---- Per-lab generated outputs (figures, cleaned datasets) ----
+lab_*/output/
+
 # ---- OS ----
 .DS_Store
 Thumbs.db

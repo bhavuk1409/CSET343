@@ -43,7 +43,7 @@ notebook, and update the lab index below.
 | Lab | Title | Status |
 |----:|-------|:------:|
 | 1   | Multimodal Data Ingestion in Healthcare | Submitted |
-| 2   | _upcoming_ | Pending |
+| 2   | Heart Failure Clinical Records — Data Cleaning & Enrichment | Submitted |
 
 ---
 
