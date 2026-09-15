@@ -1,21 +1,11 @@
-# ---- Python ----
-__pycache__/
-*.py[cod]
-*.egg-info/
-.eggs/
-build/
-dist/
-
-# ---- Per-lab virtual environments ----
-lab_*/.venv/
-
-# ---- Jupyter ----
-.ipynb_checkpoints/
-profile_default/
-
-# ---- Per-lab generated outputs (figures, cleaned datasets) ----
-lab_*/output/
-
-# ---- OS ----
+# Ignore the data folder in Lab 3
+lab_3/data/
+# Ignore other common junk
 .DS_Store
-Thumbs.db
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Ignore the output folder in Lab 2
+lab_2/output/
