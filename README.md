@@ -46,6 +46,7 @@ notebook, and update the lab index below.
 | 2   | Heart Failure Clinical Records — Data Cleaning & Enrichment | Submitted |
 | 3   | Multimodal Medical Data Analysis | Submitted |
 | 4   | Breast Cancer Wisconsin — Logistic Regression Classification | Completed |
+| 5   | Multiclass Classification — Erythematosquamous Skin Diseases | Completed |
 
 ---
 
