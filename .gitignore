@@ -1,11 +1,25 @@
-# Ignore the data folder in Lab 3
-lab_3/data/
-# Ignore other common junk
-.DS_Store
-__pycache__/
-*.pyc
+# Virtual environments
 .venv/
 venv/
 
-# Ignore the output folder in Lab 2
+# Python caches and bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# OS metadata
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Large Raw Datasets (managed independently / mirrors documented in READMEs)
+lab_3/data/
+lab_6/dataset/chest_xray/
+
+# Temporary and checkpoint artifacts
+*.tmp
+lab_6/cached_features_and_images.npz
+
+# Specific lab overrides
 lab_2/output/

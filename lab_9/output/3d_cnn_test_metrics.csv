@@ -1,0 +1,7 @@
+Metric,Score
+Diagnostic Accuracy,0.9090909090909091
+Precision,0.8333333333333334
+Recall (Sensitivity),1.0
+Specificity,0.8333333333333334
+F1-Score,0.9090909090909091
+AUROC,1.0

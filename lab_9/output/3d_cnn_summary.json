@@ -1,0 +1,26 @@
+{
+  "metrics": {
+    "accuracy": 0.9090909090909091,
+    "precision": 0.8333333333333334,
+    "recall": 1.0,
+    "specificity": 0.8333333333333334,
+    "f1_score": 0.9090909090909091,
+    "auroc": 1.0,
+    "confusion_matrix": [
+      [
+        5,
+        1
+      ],
+      [
+        0,
+        5
+      ]
+    ]
+  },
+  "history": {
+    "final_train_loss": 0.2016420826619985,
+    "final_val_loss": 0.11246633529663086,
+    "final_train_acc": 1.0,
+    "final_val_acc": 1.0
+  }
+}
