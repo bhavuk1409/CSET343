@@ -272,7 +272,7 @@ To launch any lab module in Jupyter:
 ```bash
 jupyter lab
 ```
-Navigate to the desired folder (e.g. `lab_6/chest_xray_cnn_pneumonia_classification.ipynb` or `lab_9/fall_detection_3d_cnn.ipynb`) and run all cells sequentially.
+Navigate to the desired folder (e.g. `lab_06/chest_xray_cnn_pneumonia_classification.ipynb` or `lab_09/fall_detection_3d_cnn.ipynb`) and run all cells sequentially.
 
 ---
 
@@ -282,22 +282,22 @@ Navigate to the desired folder (e.g. `lab_6/chest_xray_cnn_pneumonia_classificat
 CSET343/
 ├── README.md                                       # Comprehensive curriculum documentation (this file)
 ├── .gitignore                                      # Excludes large binaries, raw datasets, caches
-├── lab_1/                                          # Breast Cancer Diagnostic Classification
+├── lab_01/                                         # Breast Cancer Diagnostic Classification
 │   ├── README.md
 │   └── breast_cancer_wisconsin_classification.ipynb
-├── lab_2/                                          # Chronic Kidney Disease Stratification
+├── lab_02/                                         # Chronic Kidney Disease Stratification
 │   ├── README.md
 │   └── chronic_kidney_disease_classification.ipynb
-├── lab_3/                                          # Cardiotocography Fetal Distress Classification
+├── lab_03/                                         # Cardiotocography Fetal Distress Classification
 │   ├── README.md
 │   └── cardiotocography_fetal_health.ipynb
-├── lab_4/                                          # Cardiovascular Disease Risk Prediction
+├── lab_04/                                         # Cardiovascular Disease Risk Prediction
 │   ├── README.md
 │   └── cardiovascular_disease_prediction.ipynb
-├── lab_5/                                          # Diabetic Retinopathy Screening
+├── lab_05/                                         # Diabetic Retinopathy Screening
 │   ├── README.md
 │   └── diabetic_retinopathy_screening.ipynb
-├── lab_6/                                          # Pediatric Chest X-Ray Pneumonia (CNN vs VGG16)
+├── lab_06/                                         # Pediatric Chest X-Ray Pneumonia (CNN vs VGG16)
 │   ├── README.md
 │   ├── chest_xray_cnn_pneumonia_classification.ipynb
 │   └── output/
@@ -306,7 +306,7 @@ CSET343/
 │       ├── roc_curves_comparison.png
 │       ├── confusion_matrices_comparison.png
 │       └── cnn_learning_curves.png
-├── lab_7/                                          # Deep Learning Grid Search Hyperparameter Tuning
+├── lab_07/                                         # Deep Learning Grid Search Hyperparameter Tuning
 │   ├── README.md
 │   ├── dataset/
 │   │   └── diabetes.csv                            # Pima Indians Diabetes dataset
@@ -320,7 +320,7 @@ CSET343/
 │       ├── grid_search_activations.png
 │       ├── grid_search_dropout.png
 │       └── grid_search_neurons.png
-├── lab_8/                                          # Healthcare NLP Topic Modelling & LDA
+├── lab_08/                                         # Healthcare NLP Topic Modelling & LDA
 │   ├── README.md
 │   ├── dataset/
 │   │   └── health_headlines.csv                    # 4,200 healthcare headline records
@@ -332,7 +332,7 @@ CSET343/
 │       ├── lda_visualization.html                  # Interactive pyLDAvis projection
 │       ├── source_and_length_distribution.png
 │       └── top_ngrams.png
-├── lab_9/                                          # 3D CNN Spatio-Temporal Fall Detection
+├── lab_09/                                         # 3D CNN Spatio-Temporal Fall Detection
 │   ├── README.md
 │   ├── dataset/
 │   │   ├── falls/                                  # 30 fall video sequences (.mp4)

@@ -14,14 +14,18 @@ __pycache__/
 .Trashes
 
 # Large Raw Datasets (managed independently / mirrors documented in READMEs)
+lab_03/data/
 lab_3/data/
-lab_6/dataset/chest_xray/
+lab_06/dataset/
+lab_6/dataset/
 lab_10/dataset/
 
 # Temporary and checkpoint artifacts
 *.tmp
+lab_06/cached_features_and_images.npz
 lab_6/cached_features_and_images.npz
 lab_10/output/*.npz
 
 # Specific lab overrides
+lab_02/output/
 lab_2/output/
