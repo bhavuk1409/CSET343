@@ -1,0 +1,326 @@
+{
+    "RNN": {
+        "parameters": 14917,
+        "train_time_seconds": 178.75344109535217,
+        "latency_ms_per_beat": 0.21992460822675308,
+        "accuracy": 0.8874849094567404,
+        "macro_precision": 0.26495870600733357,
+        "macro_recall": 0.22557148247427544,
+        "macro_f1": 0.23046508957310957,
+        "weighted_f1": 0.8506042704183474,
+        "veb_sensitivity": 0.14130434782608695,
+        "veb_ppv": 0.4272300469483568,
+        "sveb_sensitivity": 0.0,
+        "sveb_ppv": 0.0,
+        "per_class": {
+            "N": {
+                "support": 44248,
+                "tp": 43653,
+                "fn": 595,
+                "fp": 4982,
+                "tn": 470,
+                "sensitivity": 0.9865530645452902,
+                "specificity": 0.08620689655172414,
+                "precision": 0.8975634830883109,
+                "f1_score": 0.9399567197441944
+            },
+            "S": {
+                "support": 1837,
+                "tp": 0,
+                "fn": 1837,
+                "fp": 0,
+                "tn": 47863,
+                "sensitivity": 0.0,
+                "specificity": 1.0,
+                "precision": 0.0,
+                "f1_score": 0.0
+            },
+            "V": {
+                "support": 3220,
+                "tp": 455,
+                "fn": 2765,
+                "fp": 610,
+                "tn": 45870,
+                "sensitivity": 0.14130434782608695,
+                "specificity": 0.9868760757314974,
+                "precision": 0.4272300469483568,
+                "f1_score": 0.21236872812135354
+            },
+            "F": {
+                "support": 388,
+                "tp": 0,
+                "fn": 388,
+                "fp": 0,
+                "tn": 49312,
+                "sensitivity": 0.0,
+                "specificity": 1.0,
+                "precision": 0.0,
+                "f1_score": 0.0
+            },
+            "Q": {
+                "support": 7,
+                "tp": 0,
+                "fn": 7,
+                "fp": 0,
+                "tn": 49693,
+                "sensitivity": 0.0,
+                "specificity": 1.0,
+                "precision": 0.0,
+                "f1_score": 0.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                43653,
+                0,
+                595,
+                0,
+                0
+            ],
+            [
+                1823,
+                0,
+                14,
+                0,
+                0
+            ],
+            [
+                2765,
+                0,
+                455,
+                0,
+                0
+            ],
+            [
+                388,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                6,
+                0,
+                1,
+                0,
+                0
+            ]
+        ]
+    },
+    "LSTM": {
+        "parameters": 52741,
+        "train_time_seconds": 68.74018597602844,
+        "latency_ms_per_beat": 0.09027921457885496,
+        "accuracy": 0.7970623742454729,
+        "macro_precision": 0.23497096293574757,
+        "macro_recall": 0.28518875926820664,
+        "macro_f1": 0.24636709685936492,
+        "weighted_f1": 0.8148991057856357,
+        "veb_sensitivity": 0.568944099378882,
+        "veb_ppv": 0.240041928721174,
+        "sveb_sensitivity": 0.00326619488296135,
+        "sveb_ppv": 0.004048582995951417,
+        "per_class": {
+            "N": {
+                "support": 44248,
+                "tp": 37776,
+                "fn": 6472,
+                "fp": 2810,
+                "tn": 2642,
+                "sensitivity": 0.85373350207919,
+                "specificity": 0.4845928099779897,
+                "precision": 0.9307643029616124,
+                "f1_score": 0.8905863215220311
+            },
+            "S": {
+                "support": 1837,
+                "tp": 6,
+                "fn": 1831,
+                "fp": 1476,
+                "tn": 46387,
+                "sensitivity": 0.00326619488296135,
+                "specificity": 0.9691619831602699,
+                "precision": 0.004048582995951417,
+                "f1_score": 0.0036155468514612833
+            },
+            "V": {
+                "support": 3220,
+                "tp": 1832,
+                "fn": 1388,
+                "fp": 5800,
+                "tn": 40680,
+                "sensitivity": 0.568944099378882,
+                "specificity": 0.8752151462994836,
+                "precision": 0.240041928721174,
+                "f1_score": 0.3376336159233321
+            },
+            "F": {
+                "support": 388,
+                "tp": 0,
+                "fn": 388,
+                "fp": 0,
+                "tn": 49312,
+                "sensitivity": 0.0,
+                "specificity": 1.0,
+                "precision": 0.0,
+                "f1_score": 0.0
+            },
+            "Q": {
+                "support": 7,
+                "tp": 0,
+                "fn": 7,
+                "fp": 0,
+                "tn": 49693,
+                "sensitivity": 0.0,
+                "specificity": 1.0,
+                "precision": 0.0,
+                "f1_score": 0.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                37776,
+                982,
+                5490,
+                0,
+                0
+            ],
+            [
+                1691,
+                6,
+                140,
+                0,
+                0
+            ],
+            [
+                984,
+                404,
+                1832,
+                0,
+                0
+            ],
+            [
+                131,
+                90,
+                167,
+                0,
+                0
+            ],
+            [
+                4,
+                0,
+                3,
+                0,
+                0
+            ]
+        ]
+    },
+    "GRU": {
+        "parameters": 40133,
+        "train_time_seconds": 233.2824809551239,
+        "latency_ms_per_beat": 0.28984430090522384,
+        "accuracy": 0.7998390342052314,
+        "macro_precision": 0.23940593387443884,
+        "macro_recall": 0.3303959781738389,
+        "macro_f1": 0.25603303536871336,
+        "weighted_f1": 0.8134924016743736,
+        "veb_sensitivity": 0.8127329192546584,
+        "veb_ppv": 0.261073423782921,
+        "sveb_sensitivity": 0.0,
+        "sveb_ppv": 0.0,
+        "per_class": {
+            "N": {
+                "support": 44248,
+                "tp": 37135,
+                "fn": 7113,
+                "fp": 2541,
+                "tn": 2911,
+                "sensitivity": 0.8392469716145362,
+                "specificity": 0.5339325018341893,
+                "precision": 0.9359562455892732,
+                "f1_score": 0.8849673514131833
+            },
+            "S": {
+                "support": 1837,
+                "tp": 0,
+                "fn": 1837,
+                "fp": 0,
+                "tn": 47863,
+                "sensitivity": 0.0,
+                "specificity": 1.0,
+                "precision": 0.0,
+                "f1_score": 0.0
+            },
+            "V": {
+                "support": 3220,
+                "tp": 2617,
+                "fn": 603,
+                "fp": 7407,
+                "tn": 39073,
+                "sensitivity": 0.8127329192546584,
+                "specificity": 0.8406411359724613,
+                "precision": 0.261073423782921,
+                "f1_score": 0.3951978254303835
+            },
+            "F": {
+                "support": 388,
+                "tp": 0,
+                "fn": 388,
+                "fp": 0,
+                "tn": 49312,
+                "sensitivity": 0.0,
+                "specificity": 1.0,
+                "precision": 0.0,
+                "f1_score": 0.0
+            },
+            "Q": {
+                "support": 7,
+                "tp": 0,
+                "fn": 7,
+                "fp": 0,
+                "tn": 49693,
+                "sensitivity": 0.0,
+                "specificity": 1.0,
+                "precision": 0.0,
+                "f1_score": 0.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                37135,
+                0,
+                7113,
+                0,
+                0
+            ],
+            [
+                1755,
+                0,
+                82,
+                0,
+                0
+            ],
+            [
+                603,
+                0,
+                2617,
+                0,
+                0
+            ],
+            [
+                181,
+                0,
+                207,
+                0,
+                0
+            ],
+            [
+                2,
+                0,
+                5,
+                0,
+                0
+            ]
+        ]
+    }
+}

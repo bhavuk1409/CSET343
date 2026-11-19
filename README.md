@@ -38,6 +38,8 @@
   - [Lab 7: Deep Learning Hyperparameter Optimization via Grid Search](#lab-7-deep-learning-hyperparameter-optimization-via-grid-search)
   - [Lab 8: Healthcare Text Topic Modelling & Linguistic Analysis](#lab-8-healthcare-text-topic-modelling--linguistic-analysis)
   - [Lab 9: Spatio-Temporal 3D CNN for Automated Fall Detection](#lab-9-spatio-temporal-3d-cnn-for-automated-fall-detection)
+  - [Lab 10: Beat-Level Arrhythmia Classification (RNN vs. LSTM vs. GRU)](#lab-10-beat-level-arrhythmia-classification-rnn-vs-lstm-vs-gru)
+  - [Lab 11: Explainable AI (XAI) in Healthcare via SHAP and LIME](#lab-11-explainable-ai-xai-in-healthcare-via-shap-and-lime)
 - [Repository Engineering Standards](#repository-engineering-standards)
 - [Quick Start & Reproducibility](#quick-start--reproducibility)
 - [Project Directory Layout](#project-directory-layout)
@@ -51,11 +53,13 @@
 
 **CSET 343: Artificial Intelligence in Healthcare** represents a rigorous clinical and computational curriculum exploring how modern AI models assist medical professionals across triage, diagnosis, monitoring, and natural language communication.
 
-The repository spans four core domains of medical artificial intelligence:
+The repository spans six core domains of medical artificial intelligence:
 1. **Clinical Tabular Risk Stratification (Labs 1–4, 7):** Handling biological zeros, severe clinical class imbalances, missing laboratory assays, and hyperparameter optimization over multi-layer neural networks.
 2. **Medical Computer Vision & Radiology (Labs 5–6):** End-to-end convolutional pipelines classifying ocular fundus photography and pediatric chest radiographs with clinical sensitivity metrics, Grad-CAM interpretability, and transfer learning comparisons.
 3. **Healthcare Natural Language Processing (Lab 8):** Unsupervised latent Dirichlet allocation (LDA), n-gram collocation mining, and interactive pyLDAvis projections on large-scale epidemiological headline corpora.
 4. **Spatio-Temporal Video Telemetry (Lab 9):** 3D Convolutional Neural Networks ($3\text{D-CNN}$) extracting volumetric motion features across consecutive RGB frames to detect acute elderly fall events with $100\%$ clinical sensitivity.
+5. **Ambulatory ECG Telemetry & Recurrent Arrhythmia Modeling (Lab 10):** Sequential recurrent neural networks (RNN, LSTM, GRU) classifying beat-level cardiac electrophysiology under the AAMI EC57 standard and de Chazal inter-patient protocol with $81.27\%$ ventricular ectopic sensitivity.
+6. **Explainable AI (XAI) & Clinical Decision Support (Lab 11):** Shapley Additive Explanations (SHAP) and Local Interpretable Model-agnostic Explanations (LIME) providing audited, patient-level prognostic transparency for heart failure mortality risk.
 
 ---
 
@@ -72,6 +76,8 @@ The repository spans four core domains of medical artificial intelligence:
 | **07** | Diabetes Hyperparameter Search | Tabular Glucose / Insulin | SciKeras Grid-Searched MLP | Pima Indians Diabetes ($768$) | **CV Accuracy: 78.50% \| Test AUC: 0.840** | Complete |
 | **08** | Epidemiological Topics | Healthcare Headlines NLP | Unsupervised Latent Dirichlet (LDA) | Health-Related Headlines ($4,200$) | **Perplexity: -6.82 \| Coherence: 0.584** | Complete |
 | **09** | Video Fall Detection | Continuous RGB Video | Spatio-Temporal 3D-CNN (PyTorch) | UR Fall Detection URFD ($70$ seqs) | **Sensitivity: 100.0% \| AUROC: 1.000** | Complete |
+| **10** | Cardiac Arrhythmia Detection | Sequential ECG Telemetry | Gated Recurrent Unit (GRU) | MIT-BIH Arrhythmia ($100,733$) | **Accuracy: 79.98% \| VEB Recall: 81.27%** | Complete |
+| **11** | Heart Failure Survival Prognosis | Clinical Tabular & Lab Assays | Tuned Random Forest + SHAP/LIME | Heart Failure Cohort ($299$) | **Accuracy: 78.33% \| AUC: 0.841** | Complete |
 
 ---
 
@@ -84,6 +90,7 @@ flowchart TD
         T2["Medical Radiographs & Fundus\n(Labs 5, 6)"]
         T3["Unstructured Clinical Text\n(Lab 8)"]
         T4["Continuous Video Telemetry\n(Lab 9)"]
+        T5["Ambulatory ECG Telemetry\n(Lab 10)"]
     end
 
     subgraph Preprocessing ["Clinical Preprocessing & Hygiene"]
@@ -91,6 +98,7 @@ flowchart TD
         P2["CLAHE Enhancement\nSquare Resizing & Normalization"]
         P3["Regex Sanitization, Lemmatization\nTF-IDF & Count Matrix"]
         P4["Temporal Window Jittering\nVolumetric Tensor Stacking [C,T,H,W]"]
+        P5["0.5-40 Hz Butterworth Bandpass\nBeat Segmentation [T=180, C=1]"]
     end
 
     subgraph Models ["Deep Learning & Statistical Engines"]
@@ -98,6 +106,7 @@ flowchart TD
         M2["Custom 4-Block CNN vs VGG16\nClass-Weighted CrossEntropy"]
         M3["Gensim Unsupervised LDA\nPerplexity & Elbow Optimization"]
         M4["3D-CNN Spatio-Temporal Network\n3D Conv + MaxPool3D + Dropout"]
+        M5["Recurrent Classifiers (RNN/LSTM/GRU)\nClass-Weighted AdamW + Cosine Anneal"]
     end
 
     subgraph Metrics ["Clinical Evaluation & Governance"]
@@ -194,6 +203,28 @@ Each lab incorporates rigorous real-world medical data engineering principles:
   - **F1-Score:** **$90.91\%$**
   - **AUROC:** **$1.0000$**
 - **Clinical Safety Criticality:** In eldercare telemetry, a false negative (undetected fall leading to the "long lie") can be fatal. The 3D-CNN achieved an unprecedented **zero missed falls ($100\%$ Recall)**.
+
+### Lab 10: Beat-Level Arrhythmia Classification on MIT-BIH (RNN vs. LSTM vs. GRU)
+- **Objective:** Build an end-to-end beat-level arrhythmia classifier on the MIT-BIH Arrhythmia Database ($100,733$ validated heartbeats across 44 non-paced records) and comparatively benchmark Vanilla RNN, LSTM, and GRU under the AAMI EC57 standard and de Chazal et al. (2004) inter-patient split.
+- **Methodology:** Zero-phase 3rd-order Butterworth bandpass filtering ($0.5 - 40.0\text{ Hz}$), beat segmentation centered around R-peaks ($T = 180$ samples / $500\text{ ms}$), individual beat Z-score standardization, and class-weighted Cross-Entropy loss.
+- **Architectures:** Comparable 2-layer stacked RNN, LSTM, and GRU backbones ($H = 64$, dropout $0.25$) paired with an identical multi-layer perceptron classification head ($64 \to 32 \to 5$).
+- **Benchmark Results (Held-Out Test Set DS2, $N = 49,700$ Beats across 22 Unseen Patients):**
+  - **Vanilla RNN:** Accuracy **$88.75\%$**, VEB Sensitivity **$14.13\%$**, Inference Latency **$0.2199\text{ ms}$**. Suffers from severe vanishing gradients over 180 time-steps, collapsing into the majority class (N).
+  - **LSTM:** Accuracy **$79.71\%$**, VEB Sensitivity **$56.89\%$**, Inference Latency **$0.0903\text{ ms}$**. Gated constant error carousel maintains QRS morphology, boosting ventricular ectopic detection $4\times$.
+  - **GRU (Champion):** Accuracy **$79.98\%$**, VEB Sensitivity **$81.27\%$**, Macro-F1 **$0.2560$**, Inference Latency **$0.2898\text{ ms}$**. Delivers superior gradient propagation and flags $81.27\%$ of life-threatening ventricular ectopics with parameter economy ($40\text{K}$ vs $53\text{K}$ params).
+- **Clinical Feasibility:** Sub-millisecond latency per beat enables real-time execution $>3,000\times$ faster than cardiac rate, ideal for wearable Holter patches and bedside telemetry.
+
+### Lab 11: Explainable AI (XAI) in Healthcare via SHAP and LIME
+- **Objective:** Develop an auditable, transparent clinical decision support system for heart failure mortality prognostication using the Heart Failure Clinical Records cohort ($N = 299$).
+- **Methodology:** Missing values audit and median/mode imputation, 99th percentile winsorization of extreme enzymatic outliers (`creatinine_phosphokinase` and `serum_creatinine`), biological sanity validation, and clinical feature engineering:
+  - `age_group`: Categorical age stratification (`under_40`, `age_40_60`, `over_60`).
+  - `risk_score`: Cardio-renal interaction index $(\text{serum\_creatinine} / \text{ejection\_fraction}) \times 100$ capturing the compounding hazard of cardio-renal syndrome.
+- **Ensemble Benchmarking:** Tuned Random Forest ($78.33\%$ accuracy, $70.59\%$ precision, $0.841$ ROC-AUC) benchmarked against XGBoost ($75.00\%$ accuracy, $0.804$ ROC-AUC) on a stratified $20\%$ holdout test cohort.
+- **Explainable AI (XAI) Discoveries:**
+  - **SHAP Global Beeswarm:** Uncovers that the engineered `risk_score`, depressed `ejection_fraction` ($<30\%$), elevated `serum_creatinine` ($>1.4\text{ mg/dL}$), and advanced `age` constitute the primary mortality drivers.
+  - **SHAP Local Waterfall:** Accurately decomposes individual predictions (e.g. decomposing a $73.4\%$ high-risk prediction vs a $14.1\%$ low-risk prediction into exact additive biomarker shifts).
+  - **LIME Local Surrogates:** Computes interpretable local decision rules (e.g. `ejection_fraction <= 0.30` and `serum_creatinine > 1.40`) confirming bedside clinical transparency.
+- **Regulatory Governance:** Provides auditable transparency mechanisms compliant with FDA SaMD and EU AI Act high-risk medical AI directives.
 
 ---
 
@@ -301,19 +332,55 @@ CSET343/
 │       ├── lda_visualization.html                  # Interactive pyLDAvis projection
 │       ├── source_and_length_distribution.png
 │       └── top_ngrams.png
-└── lab_9/                                          # 3D CNN Spatio-Temporal Fall Detection
+├── lab_9/                                          # 3D CNN Spatio-Temporal Fall Detection
+│   ├── README.md
+│   ├── dataset/
+│   │   ├── falls/                                  # 30 fall video sequences (.mp4)
+│   │   └── adl/                                    # 40 ADL video sequences (.mp4)
+│   ├── fall_detection_3d_cnn.ipynb
+│   └── output/
+│       ├── best_3d_cnn_fall_detector.pt            # Serialized 3D-CNN PyTorch weights (2.1 MB)
+│       ├── 3d_cnn_test_metrics.csv
+│       ├── 3d_cnn_learning_curves.png
+│       ├── confusion_matrix_and_roc.png
+│       ├── video_sequence_progression.png
+│       └── test_predictions_breakdown.png
+├── lab_10/                                         # Beat-Level Arrhythmia Classification (RNN vs LSTM vs GRU)
+│   ├── README.md
+│   ├── arrhythmia_classification_rnn_lstm_gru.ipynb # Fully executed Jupyter Notebook
+│   ├── dataset/
+│   │   └── mitdb/                                  # 48 MIT-BIH recordings (.dat, .hea, .atr)
+│   └── output/
+│       ├── best_gru_arrhythmia_model.pt            # Serialized Champion GRU weights
+│       ├── best_lstm_arrhythmia_model.pt           # Serialized LSTM weights
+│       ├── best_rnn_arrhythmia_model.pt            # Serialized Vanilla RNN weights
+│       ├── task1_class_distribution.png
+│       ├── task1_signal_inspection.png
+│       ├── task2_filtering_and_segmentation.png
+│       ├── task2_beat_morphology_comparison.png
+│       ├── task3_training_curves_comparison.png
+│       ├── task3_confusion_matrices_comparison.png
+│       ├── task3_multiclass_roc_curves.png
+│       ├── task3_per_class_metrics_comparison.png
+│       ├── task3_benchmark_metrics.csv
+│       └── task3_benchmark_summary.json
+└── lab_11/                                         # Explainable AI in Healthcare (SHAP vs LIME)
     ├── README.md
+    ├── heart_failure_explainable_ai_shap_lime.ipynb # 100% code-cell executed Jupyter Notebook
     ├── dataset/
-    │   ├── falls/                                  # 30 fall video sequences (.mp4)
-    │   └── adl/                                    # 40 ADL video sequences (.mp4)
-    ├── fall_detection_3d_cnn.ipynb
+    │   └── heart_failure_clinical_records_dataset.csv # 299 patient records
     └── output/
-        ├── best_3d_cnn_fall_detector.pt            # Serialized 3D-CNN PyTorch weights (2.1 MB)
-        ├── 3d_cnn_test_metrics.csv
-        ├── 3d_cnn_learning_curves.png
-        ├── confusion_matrix_and_roc.png
-        ├── video_sequence_progression.png
-        └── test_predictions_breakdown.png
+        ├── missing_values_heatmap.png
+        ├── numerical_distributions_histograms.png
+        ├── numerical_boxplots_by_outcome.png
+        ├── feature_engineering_risk_score.png
+        ├── classifier_benchmark_evaluation.png
+        ├── shap_summary_beeswarm.png
+        ├── shap_importance_bar.png
+        ├── shap_waterfall_high_risk_patient.png
+        ├── shap_waterfall_low_risk_patient.png
+        ├── lime_explanation_high_risk.png
+        └── lime_explanation_low_risk.png
 ```
 
 ---

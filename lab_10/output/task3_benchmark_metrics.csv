@@ -1,0 +1,4 @@
+Model,Parameters,Train_Time_s,Inference_Latency_ms,Accuracy,Macro_F1,Weighted_F1,VEB_Sensitivity,VEB_PPV,SVEB_Sensitivity,SVEB_PPV
+RNN,14917,178.8,0.2199,88.75,0.2305,0.8506,14.13,42.72,0.0,0.0
+LSTM,52741,68.7,0.0903,79.71,0.2464,0.8149,56.89,24.0,0.33,0.4
+GRU,40133,233.3,0.2898,79.98,0.256,0.8135,81.27,26.11,0.0,0.0
