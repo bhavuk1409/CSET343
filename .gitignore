@@ -25,6 +25,7 @@ lab_10/dataset/
 lab_06/cached_features_and_images.npz
 lab_6/cached_features_and_images.npz
 lab_10/output/*.npz
+lab_12/model_checkpoint/
 
 # Specific lab overrides
 lab_02/output/

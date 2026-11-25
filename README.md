@@ -40,6 +40,7 @@
   - [Lab 9: Spatio-Temporal 3D CNN for Automated Fall Detection](#lab-9-spatio-temporal-3d-cnn-for-automated-fall-detection)
   - [Lab 10: Beat-Level Arrhythmia Classification (RNN vs. LSTM vs. GRU)](#lab-10-beat-level-arrhythmia-classification-rnn-vs-lstm-vs-gru)
   - [Lab 11: Explainable AI (XAI) in Healthcare via SHAP and LIME](#lab-11-explainable-ai-xai-in-healthcare-via-shap-and-lime)
+  - [Lab 12: Biomedical Text Classification via PubMedBERT & Explainable AI (XAI)](#lab-12-biomedical-text-classification-via-pubmedbert--explainable-ai-xai)
 - [Repository Engineering Standards](#repository-engineering-standards)
 - [Quick Start & Reproducibility](#quick-start--reproducibility)
 - [Project Directory Layout](#project-directory-layout)
@@ -60,6 +61,7 @@ The repository spans six core domains of medical artificial intelligence:
 4. **Spatio-Temporal Video Telemetry (Lab 9):** 3D Convolutional Neural Networks ($3\text{D-CNN}$) extracting volumetric motion features across consecutive RGB frames to detect acute elderly fall events with $100\%$ clinical sensitivity.
 5. **Ambulatory ECG Telemetry & Recurrent Arrhythmia Modeling (Lab 10):** Sequential recurrent neural networks (RNN, LSTM, GRU) classifying beat-level cardiac electrophysiology under the AAMI EC57 standard and de Chazal inter-patient protocol with $81.27\%$ ventricular ectopic sensitivity.
 6. **Explainable AI (XAI) & Clinical Decision Support (Lab 11):** Shapley Additive Explanations (SHAP) and Local Interpretable Model-agnostic Explanations (LIME) providing audited, patient-level prognostic transparency for heart failure mortality risk.
+7. **Biomedical NLP & Transfer Learning (Lab 12):** Pre-trained PubMedBERT sequence classification on randomized controlled clinical trials ($180\text{k}$ sentences), fine-tuned for automated evidence extraction with LIME/SHAP token attribution and self-attention heatmaps.
 
 ---
 
@@ -226,6 +228,15 @@ Each lab incorporates rigorous real-world medical data engineering principles:
   - **LIME Local Surrogates:** Computes interpretable local decision rules (e.g. `ejection_fraction <= 0.30` and `serum_creatinine > 1.40`) confirming bedside clinical transparency.
 - **Regulatory Governance:** Provides auditable transparency mechanisms compliant with FDA SaMD and EU AI Act high-risk medical AI directives.
 
+### Lab 12: Biomedical Text Classification via PubMedBERT & Explainable AI (XAI)
+- **Objective:** Fine-tune domain-specific biomedical BERT (`microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract`) on the **PubMed 20k RCT** clinical trials benchmark to classify medical sentences across 5 core sections (`BACKGROUND`, `OBJECTIVE`, `METHODS`, `RESULTS`, `CONCLUSIONS`).
+- **Methodology:** Text cleaning and special character normalization, subword tokenization ($\text{max\_len}=96$), sequence classification head with softmax categorical projection, and AdamW optimization ($\text{lr} = 3\times 10^{-5}$, linear warmup) accelerated via Apple Silicon GPU (`mps`).
+- **Benchmark Performance:** Reached **85.88% overall accuracy** and **0.8575 weighted F1-score** on holdout validation sentences ($N = 800$), with $\ge 91.4\%$ F1-scores on critical `METHODS` and `RESULTS` sections.
+- **Explainable AI (XAI) Discoveries:**
+  - **LIME Local Surrogates:** Confirms that clinical trial design tokens (`randomized`, `conducted`, `double-blind`) drive $97\%$ confidence for `METHODS` classification.
+  - **SHAP Marginal Attribution:** Verifies positive Shapley contributions for trial design keywords over non-informative stopwords.
+  - **Multi-Head Self-Attention Heatmap:** Traces layer 12 bidirectional self-attention between pharmacological entities (e.g. `metformin`) and clinical endpoints (`glucose`, `reduction`).
+
 ---
 
 ## Repository Engineering Standards
@@ -364,23 +375,36 @@ CSET343/
 │       ├── task3_per_class_metrics_comparison.png
 │       ├── task3_benchmark_metrics.csv
 │       └── task3_benchmark_summary.json
-└── lab_11/                                         # Explainable AI in Healthcare (SHAP vs LIME)
+├── lab_11/                                         # Explainable AI in Healthcare (SHAP vs LIME)
+│   ├── README.md
+│   ├── heart_failure_explainable_ai_shap_lime.ipynb # 100% code-cell executed Jupyter Notebook
+│   ├── dataset/
+│   │   └── heart_failure_clinical_records_dataset.csv # 299 patient records
+│   └── output/
+│       ├── missing_values_heatmap.png
+│       ├── numerical_distributions_histograms.png
+│       ├── numerical_boxplots_by_outcome.png
+│       ├── feature_engineering_risk_score.png
+│       ├── classifier_benchmark_evaluation.png
+│       ├── shap_summary_beeswarm.png
+│       ├── shap_importance_bar.png
+│       ├── shap_waterfall_high_risk_patient.png
+│       ├── shap_waterfall_low_risk_patient.png
+│       ├── lime_explanation_high_risk.png
+│       └── lime_explanation_low_risk.png
+└── lab_12/                                         # Biomedical Text Classification & XAI (PubMedBERT)
     ├── README.md
-    ├── heart_failure_explainable_ai_shap_lime.ipynb # 100% code-cell executed Jupyter Notebook
+    ├── biomedical_text_classification_bert.ipynb   # 100% code-cell executed Jupyter Notebook
     ├── dataset/
-    │   └── heart_failure_clinical_records_dataset.csv # 299 patient records
+    │   └── pubmed_20k_rct_cleaned_sample.csv       # Preprocessed sample dataset
     └── output/
-        ├── missing_values_heatmap.png
-        ├── numerical_distributions_histograms.png
-        ├── numerical_boxplots_by_outcome.png
-        ├── feature_engineering_risk_score.png
-        ├── classifier_benchmark_evaluation.png
-        ├── shap_summary_beeswarm.png
-        ├── shap_importance_bar.png
-        ├── shap_waterfall_high_risk_patient.png
-        ├── shap_waterfall_low_risk_patient.png
-        ├── lime_explanation_high_risk.png
-        └── lime_explanation_low_risk.png
+        ├── class_distribution.png
+        ├── training_validation_curves.png
+        ├── confusion_matrix.png
+        ├── lime_token_importance.png
+        ├── shap_token_importance.png
+        ├── attention_heatmap.png
+        └── metrics_summary.json
 ```
 
 ---
